@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion> <!-- 指定POM模型的版本 -->
+
+    <!-- 继承Spring Boot的父项目，这决定了本项目使用的依赖库的默认版本，大大简化了版本管理 -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.5</version>
+        <relativePath/> <!-- 先从本地仓库找父项目，找不到再从远程仓库找 -->
+    </parent>
+
+    <!-- 本项目的基本坐标 -->
+    <groupId>com.example</groupId>
+    <artifactId>HospitalSystem</artifactId>
+    <version>0.0.1-SNAPSHOT</version> <!-- SNAPSHOT表示是处于开发中的版本 -->
+    <name>HospitalSystem</name>
+    <description>HospitalSystem</description>
+
+    <properties>
+        <java.version>17</java.version> <!-- 指定使用Java 17 -->
+    </properties>
+
+    <dependencies>
+        <!-- 【核心依赖】====================================================================== -->
+
+        <!-- 1. Redis依赖：提供操作Redis的模板（RedisTemplate），用于高并发号源管理、缓存等 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
+
+        <!-- 2. 缓存抽象层：提供声明式缓存注解（如@Cacheable），配合Redis依赖可实现Redis缓存 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-cache</artifactId>
+        </dependency>
+
+        <!-- 3. API文档（Swagger/OpenAPI）：自动生成交互式API文档，访问地址：/swagger-ui.html -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>2.5.0</version>
+        </dependency>
+
+        <!-- 4. 安全框架：提供认证(Authentication)和授权(Authorization)功能，管理用户登录和权限 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+        <!-- 5. 参数校验：提供注解（如@NotBlank, @Pattern）来校验接口传入的参数是否合法 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- 6. MyBatis持久层框架：一个优秀的ORM框架，让你能更方便灵活地编写SQL操作数据库 -->
+        <dependency>
+            <groupId>org.mybatis.spring.boot</groupId>
+            <artifactId>mybatis-spring-boot-starter</artifactId>
+            <version>3.0.5</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-boot-starter</artifactId>
+            <version>3.5.3</version>
+        </dependency>
+
+
+        <!-- 【运行时/开发时依赖】================================================================ -->
+
+        <!-- 7. 开发工具：提供热重启（Hot Restart）等功能，修改代码后无需手动重启应用，极大提升开发效率 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope> <!-- 只在运行时生效 -->
+            <optional>true</optional> <!-- 表示该依赖不会被传递（其他项目引用本项目时不会带上它） -->
+        </dependency>
+
+        <!-- 8. MySQL数据库驱动：连接MySQL数据库的必备jar包 -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope> <!-- 只在运行时需要，编译期不需要 -->
+        </dependency>
+
+        <!-- 9. Lombok：通过注解（如@Data）在编译时自动生成getter、setter、构造函数等，极大简化代码 -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional> <!-- 非传递性依赖 -->
+        </dependency>
+
+
+        <!-- 【测试依赖】====================================================================== -->
+
+        <!-- 10. Spring测试支持：提供了丰富的测试工具，如JUnit、Mockito等 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- 11. MyBatis测试支持：为MyBatis提供了额外的测试工具 -->
+        <dependency>
+            <groupId>org.mybatis.spring.boot</groupId>
+            <artifactId>mybatis-spring-boot-starter-test</artifactId>
+            <version>3.0.5</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- 12. Security测试支持：提供了测试Security权限相关的工具 -->
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Maven编译插件：告诉Maven如何编译我们的源代码 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <!-- 配置注解处理器路径 -->
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+
+            <!-- GraalVM原生镜像插件：用于将Spring应用编译成原生可执行文件 -->
+            <plugin>
+                <groupId>org.graalvm.buildtools</groupId>
+                <artifactId>native-maven-plugin</artifactId>
+            </plugin>
+
+            <!-- Spring Boot打包插件：用于将应用打包成一个可执行的JAR/WAR文件 -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
